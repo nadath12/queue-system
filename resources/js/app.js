@@ -5,3 +5,6 @@ window.$ = window.jQuery = $;
 
 import Swal from 'sweetalert2';
 window.Swal = Swal;
+
+import 'datatables.net-bs5';
+

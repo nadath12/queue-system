@@ -2,13 +2,12 @@
 
 use Illuminate\Support\Facades\Route;
 use Laravel\Socialite\Facades\Socialite;
+use App\Livewire\Role;
 use App\Livewire\Counter;
 use App\Livewire\UnderConstruction;
 
-
-
- 
 Route::get('/counter', Counter::class);
+
 Route::get('/under-construction', UnderConstruction::class);
 
 Route::get('/',  Counter::class);
@@ -21,6 +20,7 @@ Route::middleware([
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
+    Route::get('/roles', Role::class)->name('roles');
 });
 
 

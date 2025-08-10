@@ -20,6 +20,8 @@
     },
     "dependencies": {
         "bootstrap": "^5.3.7",
+        "datatables.net": "^2.3.2",
+        "datatables.net-bs5": "^2.3.2",
         "jquery": "^3.7.1",
         "sweetalert2": "^11.22.2"
     }

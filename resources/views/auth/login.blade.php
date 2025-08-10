@@ -1,48 +1,59 @@
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('flexy/assets/css/styles.min.css') }}">
+@endpush
 <x-guest-layout>
-    <x-authentication-card>
-        <x-slot name="logo">
-            <x-authentication-card-logo />
-        </x-slot>
+    <div class="container min-vh-100 d-flex align-items-center justify-content-center">
+        <div class="row justify-content-center w-100">
+            <div class="col-md-8 col-lg-6 ">
+                <div class="card mb-0">
+                    <div class="card-body">
+                        <div class="text-center py-3 w-100">
+                            <img src="{{ asset('flexy/assets/images/logos/logo.svg') }}" alt="Logo">
+                        </div>
+                        <p class="text-center">Your Social Campaigns</p>
 
-        <x-validation-errors class="mb-4" />
+{{-- Pesan error --}}
+                        @if ($errors->any())
+                            <div class="alert alert-danger">
+                                <ul class="mb-0">
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
 
-        @session('status')
-            <div class="mb-4 font-medium text-sm text-green-600">
-                {{ $value }}
+                        <form method="POST" action="{{ route('login') }}">
+                            @csrf
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Username</label>
+                                <input type="email" class="form-control" id="email" name="email" required autofocus>
+                            </div>
+                            <div class="mb-4">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="password" name="password" required autocomplete="current-password">
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between mb-4">
+                                <div class="form-check">
+                                    {{-- <input class="form-check-input primary" type="checkbox" id="remember" name="remember">
+                                    <label class="form-check-label text-dark" for="remember">
+                                        Remember this Device
+                                    </label> --}}
+                                </div>
+                                @if (Route::has('password.request'))
+                                    <a class="text-primary fw-bold" href="{{ route('password.request') }}">Lupa Password?</a>
+                                @endif
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 py-2 fs-4 mb-4 rounded-2">Sign In</button>
+                            <div class="d-flex align-items-center justify-content-center">
+                                <a href="{{ url('/auth/google') }}" class="btn btn-outline-danger w-100 py-2 fs-5 fw-bold rounded-2">
+        <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" style="height:24px;vertical-align:middle;margin-right:8px;">Masuk dengan Google 
+    </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
             </div>
-        @endsession
-
-        <form method="POST" action="{{ route('login') }}">
-            @csrf
-
-            <div>
-                <x-label for="email" value="{{ __('Email') }}" />
-                <x-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            </div>
-
-            <div class="mt-4">
-                <x-label for="password" value="{{ __('Password') }}" />
-                <x-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="current-password" />
-            </div>
-
-            <div class="block mt-4">
-                <label for="remember_me" class="flex items-center">
-                    <x-checkbox id="remember_me" name="remember" />
-                    <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-                </label>
-            </div>
-
-            <div class="flex items-center justify-end mt-4">
-                @if (Route::has('password.request'))
-                    <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                        {{ __('Forgot your password?') }}
-                    </a>
-                @endif
-
-                <x-button class="ms-4">
-                    {{ __('Log in') }}
-                </x-button>
-            </div>
-        </form>
-    </x-authentication-card>
+        </div>
+    </div>
 </x-guest-layout>

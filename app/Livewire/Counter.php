@@ -17,9 +17,9 @@ class Counter extends Component
     {
         $this->count--;
     }
-    
+
     public function render()
     {
-        return view('livewire.counter');
+        return view('livewire.counter',['title' => 'Selamat Datang di Aplikasi Permohonan Antrian']);
     }
 }
